@@ -12,7 +12,6 @@ Welcome to the Billiard Table project repository! This repository contains all t
 
 All detailed documentation is organized under the `/docs` folder:
 
-- **[Lab Setup](docs/Lab%20setup.md)** – Contains information about the hardware, PC setup, PC software, and Git access configuration.  
 - **[Starting the Project](docs/Starting the project.md)** – Step-by-step instructions to start and run the project.
 
 ---
