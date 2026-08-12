@@ -1,6 +1,5 @@
-# Multimedia Billiard Table SS 2025
+# Multimedia Billiard Table
 
-## Link zum [Discord](https://discord.gg/MqdGcupEuD)
  
 
 # Billiard Table Project
