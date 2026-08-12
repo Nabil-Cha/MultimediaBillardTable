@@ -1,0 +1,40 @@
+#VS code
+.vs
+.vscode
+
+# Ignore IntelliJ IDEA directories
+.idea
+
+# Ignore macOS system files
+.DS_Store
+src/Game_2.0/project.godot
+src/Game_2.0/.godot
+/src/tracking_2022_python/ai_tracking_data/
+
+# Ignore kicad lock files and Backups
+*.lck
+**/*-backups**
+
+# direnv
+.direnv
+
+# Gradle & Java build caches
+.gradle/
+bin/
+target/
+
+# C++ Build folders (CMake, MSBuild)
+build/
+build-yolo/
+build-hough/
+x64/
+[Dd]ebug/
+[Rr]elease/
+
+# Local run/build log files
+*.log
+
+# Local backup/broken artifacts (forensics, never share)
+*.bak
+*.bak.*
+*.BROKEN-*

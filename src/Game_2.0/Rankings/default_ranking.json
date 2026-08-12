@@ -1,0 +1,23 @@
+{
+  "NineBall": [
+	{ "name": "9 ball", "score": 0 }
+  ],
+  "EightBall": [
+	{ "name": "8 ball", "score": 0 }
+  ],
+  "ThreeBall": [
+	{ "name": "3 ball", "score": 0 }
+  ],
+  "Cutthroat": [
+	{ "name": " cutthroat", "score": 0 }
+  ],
+  "OnePocket": [
+	{ "name": "one pocket", "score": 0 }
+  ],
+  "Trillard": [
+	{ "name": "trillard", "score": 0 }
+  ],
+  "Rotation": [
+	{"name": "rotation", "score": 0}
+  ]
+}

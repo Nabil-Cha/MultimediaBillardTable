@@ -1,0 +1,13 @@
+[Unit]
+Description=this will allow to sub to the pocket event topic at startup
+After=network.target
+
+[Service]
+ExecStart=/home/startup/script.sh
+Restart=always
+User=root
+Group=root
+Type=simple
+
+[Install]
+WantedBy=multi-user.target

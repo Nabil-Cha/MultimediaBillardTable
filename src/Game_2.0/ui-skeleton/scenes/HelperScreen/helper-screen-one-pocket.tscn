@@ -1,0 +1,241 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui-skeleton/scenes/HelperScreen/helper-screen-one-pocket.gd" id="1_ophud"]
+[ext_resource type="Theme" uid="uid://mrtbl0hdlnrs" path="res://ui-skeleton/billard-theme.tres" id="2_ophud"]
+[ext_resource type="Theme" uid="uid://7vuhu0oqk8gi" path="res://ui-skeleton/main-menu-theme.tres" id="3_ophud"]
+
+[node name="Helper-screen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ophud")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer"]
+layout_mode = 2
+theme = ExtResource("2_ophud")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -1.0
+offset_right = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="header" type="CenterContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/VBoxContainer/header"]
+layout_mode = 2
+theme = ExtResource("3_ophud")
+theme_type_variation = &"HeaderTitle"
+theme_override_font_sizes/font_size = 42
+text = "One Pocket"
+
+[node name="PlayerRow" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Panel/VBoxContainer/PlayerRow"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/PlayerRow/PanelContainer"]
+layout_mode = 2
+
+[node name="Player1" type="Label" parent="MarginContainer/Panel/VBoxContainer/PlayerRow/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.420153, 0.659156, 1)
+text = "Player1"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="P1_Pocket" type="Label" parent="MarginContainer/Panel/VBoxContainer/PlayerRow/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Pocket: top-right"
+horizontal_alignment = 1
+
+[node name="P1_Score" type="Label" parent="MarginContainer/Panel/VBoxContainer/PlayerRow/PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Score: 0 / 8"
+horizontal_alignment = 1
+
+[node name="P1_Balls" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/PlayerRow/PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(180, 30)
+layout_mode = 2
+alignment = 1
+
+[node name="PlayerSpacer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/PlayerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DeadPanel" type="PanelContainer" parent="MarginContainer/Panel/VBoxContainer/PlayerRow"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/PlayerRow/DeadPanel"]
+layout_mode = 2
+
+[node name="DeadLabel" type="Label" parent="MarginContainer/Panel/VBoxContainer/PlayerRow/DeadPanel/VBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Neutral (dead)"
+horizontal_alignment = 1
+
+[node name="Dead_Balls" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/PlayerRow/DeadPanel/VBoxContainer"]
+custom_minimum_size = Vector2(180, 30)
+layout_mode = 2
+alignment = 1
+
+[node name="PlayerSpacer2" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/PlayerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer2" type="PanelContainer" parent="MarginContainer/Panel/VBoxContainer/PlayerRow"]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/PlayerRow/PanelContainer2"]
+layout_mode = 2
+
+[node name="Player2" type="Label" parent="MarginContainer/Panel/VBoxContainer/PlayerRow/PanelContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Player2"
+horizontal_alignment = 1
+text_overrun_behavior = 3
+
+[node name="P2_Pocket" type="Label" parent="MarginContainer/Panel/VBoxContainer/PlayerRow/PanelContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Pocket: bottom-right"
+horizontal_alignment = 1
+
+[node name="P2_Score" type="Label" parent="MarginContainer/Panel/VBoxContainer/PlayerRow/PanelContainer2/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Score: 0 / 8"
+horizontal_alignment = 1
+
+[node name="P2_Balls" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/PlayerRow/PanelContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(180, 30)
+layout_mode = 2
+alignment = 1
+
+[node name="TurnsSpacer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+
+[node name="Turns" type="Label" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Turns : 0"
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Time : 00:00:00"
+horizontal_alignment = 1
+
+[node name="main" type="Panel" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="footer" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="Button_Back" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 27
+text = "Back"
+
+[node name="Button_Hide" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 27
+text = "Hide"
+
+[node name="Button_ToggleBalls" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 27
+text = "Hide balls"
+
+[node name="Button_ResetDataFlow" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 27
+text = "Reset Dataflow"
+
+[node name="GameEnd_PopUp" type="Window" parent="."]
+process_mode = 3
+initial_position = 1
+size = Vector2i(500, 500)
+visible = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameEnd_PopUp"]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.008
+offset_left = 4.0
+offset_right = -1.0
+offset_bottom = -2.0
+
+[node name="WinnerLabel" type="Label" parent="GameEnd_PopUp/VBoxContainer"]
+layout_mode = 2
+text = "... Wins "
+
+[node name="QuitButton" type="Button" parent="GameEnd_PopUp/VBoxContainer"]
+layout_mode = 2
+text = "Quit"
+
+[node name="RestartButton" type="Button" parent="GameEnd_PopUp/VBoxContainer"]
+layout_mode = 2
+text = "Restart Match"
+
+[node name="BackToMenuButton" type="Button" parent="GameEnd_PopUp/VBoxContainer"]
+layout_mode = 2
+text = "Back to Menu"
+
+[node name="ModalBlocker" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/Button_Back" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/Button_Hide" to="." method="_on_button_hide_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/Button_ToggleBalls" to="." method="_on_button_toggle_balls_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/Button_ResetDataFlow" to="." method="_on_button_reset_data_flow_pressed"]
+[connection signal="pressed" from="GameEnd_PopUp/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="GameEnd_PopUp/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="GameEnd_PopUp/VBoxContainer/BackToMenuButton" to="." method="_on_back_to_menu_button_pressed"]

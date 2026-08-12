@@ -1,0 +1,20 @@
+Detection modes
+===============
+
+#define DETECTION_MODE 0
+Hough-only detection. No ONNX model, ONNX Runtime, CUDA, or cuDNN is required.
+
+#define DETECTION_MODE 1
+YOLO detection through ONNX Runtime. train-2.onnx is required at runtime.
+
+#define YOLO_ASYNC_DETECTION 0
+YOLO runs on the current frame and blocks until inference is complete.
+
+#define YOLO_ASYNC_DETECTION 1
+YOLO runs on a copied frame in the background.
+
+#define TRACKING_BETWEEN_DETECTIONS_MODE 0
+Hold last detector position between detector refreshes.
+
+#define TRACKING_BETWEEN_DETECTIONS_MODE 1
+Predict confirmed ball positions between detector refreshes.

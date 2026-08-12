@@ -1,0 +1,85 @@
+[gd_scene load_steps=12 format=3 uid="uid://u2scvlyupk0a"]
+
+[ext_resource type="Script" uid="uid://cbjl20lwnxql4" path="res://scenes/main.gd" id="1_0e5bp"]
+[ext_resource type="PackedScene" uid="uid://bu8l68d7tm2ta" path="res://scenes/table.tscn" id="1_kyu7g"]
+[ext_resource type="PackedScene" uid="uid://bj0rh87bwagtv" path="res://scenes/pool_ball.tscn" id="2_fqn7w"]
+[ext_resource type="PackedScene" uid="uid://be4mtd0m14noy" path="res://scenes/ball_status.tscn" id="3_tefeu"]
+[ext_resource type="PackedScene" uid="uid://djorop55t35aa" path="res://scenes/cue.tscn" id="4_deyx0"]
+[ext_resource type="Script" uid="uid://yuyo8yhcuxq4" path="res://scenes/PowerBar.gd" id="5_2rjyh"]
+[ext_resource type="PackedScene" uid="uid://13xe3ml3e4is" path="res://scenes/DataSender.tscn" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://b26n3mhani4xm" path="res://addons/mqtt/mqtt.gd" id="8_tipki"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7mb7"]
+bg_color = Color(0.180392, 0.180392, 0.180392, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b0ub1"]
+bg_color = Color(1, 1, 1, 0.458824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85ov3"]
+bg_color = Color(0.909804, 0, 0.254902, 1)
+
+[node name="Main" type="Node"]
+script = ExtResource("1_0e5bp")
+ball_scene = ExtResource("2_fqn7w")
+ball_status = ExtResource("3_tefeu")
+
+[node name="Table" parent="." instance=ExtResource("1_kyu7g")]
+
+[node name="UIPanel" type="Panel" parent="."]
+offset_top = 678.0
+offset_right = 1200.0
+offset_bottom = 878.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_p7mb7")
+
+[node name="BallList" type="HBoxContainer" parent="UIPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+
+[node name="RestartLabel" type="Label" parent="UIPanel"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -40.0
+offset_right = -14.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Press 'R' to restart"
+
+[node name="Cue" parent="." instance=ExtResource("4_deyx0")]
+
+[node name="PowerBar" type="ProgressBar" parent="."]
+z_index = 1
+offset_left = 191.0
+offset_top = 147.0
+offset_right = 291.0
+offset_bottom = 177.0
+theme_override_styles/background = SubResource("StyleBoxFlat_b0ub1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_85ov3")
+show_percentage = false
+script = ExtResource("5_2rjyh")
+
+[node name="DataSender" parent="." instance=ExtResource("7_o6xl0")]
+
+[node name="MQTT" type="Node2D" parent="DataSender"]
+script = ExtResource("8_tipki")
+
+[connection signal="point_event" from="." to="DataSender" method="_on_main_point_event"]
+[connection signal="shoot" from="Cue" to="." method="_on_cue_shoot"]

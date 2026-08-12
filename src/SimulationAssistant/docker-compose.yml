@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: mqtt-broker
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    networks:
+      - mqtt-network
+    restart: unless-stopped
+
+  udp-mqtt-bridge:
+    build: ./bridge
+    container_name: udp-mqtt-bridge
+    ports:
+      - "5005:5005/udp"
+    depends_on:
+      - mosquitto
+    networks:
+      - mqtt-network
+    restart: unless-stopped
+    environment:
+      - MQTT_BROKER=mosquitto
+      - MQTT_PORT=1883
+      - UDP_PORT=5005
+
+networks:
+  mqtt-network:
+    driver: bridge

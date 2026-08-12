@@ -1,0 +1,197 @@
+[gd_scene load_steps=16 format=3 uid="uid://xjfa64rmty8l"]
+
+[ext_resource type="Script" uid="uid://lmueix6lvlpm" path="res://tutorials/trillard/trillard-tutorial-2.gd" id="1_afdsi"]
+[ext_resource type="Theme" uid="uid://mrtbl0hdlnrs" path="res://ui-skeleton/billard-theme.tres" id="2_n37k4"]
+[ext_resource type="Texture2D" uid="uid://bnjnyic3mfsuu" path="res://tutorials/assets/pool-table-image.png" id="3_yyja8"]
+[ext_resource type="Texture2D" uid="uid://dd5pro2sk6c5g" path="res://tutorials/assets/1_yellow.png" id="5_0fwi4"]
+[ext_resource type="Texture2D" uid="uid://drwy7s4bh2t40" path="res://tutorials/assets/2_blue.png" id="6_yhtco"]
+[ext_resource type="Texture2D" uid="uid://dd2qo8thwerd0" path="res://tutorials/assets/3_red.png" id="7_6pbxn"]
+[ext_resource type="Texture2D" uid="uid://bfieqprfr0cn5" path="res://tutorials/assets/4_purple.png" id="8_lti0e"]
+[ext_resource type="Texture2D" uid="uid://bc36l14xnegpj" path="res://tutorials/assets/5_orange.png" id="9_26ja7"]
+[ext_resource type="Texture2D" uid="uid://cv6iebsn0peti" path="res://tutorials/assets/7_maroon.png" id="11_7oig5"]
+[ext_resource type="Texture2D" uid="uid://bgb0hoyxen3jb" path="res://tutorials/assets/9_yellow.png" id="13_2ellq"]
+[ext_resource type="Texture2D" uid="uid://dcv8gtocciw86" path="res://tutorials/assets/10_blue.png" id="14_rxax8"]
+[ext_resource type="Texture2D" uid="uid://cmyyx4dl6l3go" path="res://tutorials/assets/11_red.png" id="15_mje4l"]
+[ext_resource type="Texture2D" uid="uid://b6o3w0ut86ola" path="res://tutorials/assets/12_purple.png" id="16_3hrum"]
+[ext_resource type="Texture2D" uid="uid://dfh7rb5suiwpp" path="res://tutorials/assets/13_orange.png" id="17_fsnsf"]
+[ext_resource type="Texture2D" uid="uid://hs15gh2dv2mj" path="res://tutorials/assets/15_maroon.png" id="19_l06xh"]
+
+[node name="Template" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_afdsi")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer"]
+layout_mode = 2
+theme = ExtResource("2_n37k4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="header" type="CenterContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/VBoxContainer/header"]
+layout_mode = 2
+theme = ExtResource("2_n37k4")
+theme_type_variation = &"HeaderTitle"
+theme_override_font_sizes/font_size = 42
+text = "Trillard: setup"
+
+[node name="main" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Panel/VBoxContainer/main"]
+layout_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer"]
+
+[node name="table" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(512, 256)
+scale = Vector2(0.31837, 0.31837)
+texture = ExtResource("3_yyja8")
+
+[node name="1_yellow" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(350, 200)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("5_0fwi4")
+
+[node name="2_blue" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(510, 200)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("6_yhtco")
+
+[node name="3_red" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(670, 200)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("7_6pbxn")
+
+[node name="4_purple" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(510, 280)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("8_lti0e")
+
+[node name="5_orange" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(350, 280)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("9_26ja7")
+
+[node name="7_maroon" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(670, 280)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("11_7oig5")
+
+[node name="9_yellow" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(350, 240)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("13_2ellq")
+
+[node name="10_blue" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(510, 240)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("14_rxax8")
+
+[node name="11_red" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(670, 240)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("15_mje4l")
+
+[node name="12_purple" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(510, 320)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("16_3hrum")
+
+[node name="13_orange" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(350, 320)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("17_fsnsf")
+
+[node name="15_maroon" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(670, 320)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("19_l06xh")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("2_n37k4")
+theme_override_font_sizes/normal_font_size = 17
+theme_override_font_sizes/bold_font_size = 27
+theme_override_font_sizes/italics_font_size = 27
+theme_override_font_sizes/bold_italics_font_size = 27
+theme_override_font_sizes/mono_font_size = 27
+text = "Like 8-Ball each player has a group of balls that need to be pocketed before pocketing the final 8. When the first ball falls into a pocket, the current player is assigned that group. After two groups where assigned to a player, the third player is assigned the final group."
+
+[node name="footer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Back-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme = ExtResource("2_n37k4")
+theme_override_font_sizes/font_size = 27
+text = "Back"
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/footer/CenterContainer"]
+layout_mode = 2
+
+[node name="Previous-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_neighbor_right = NodePath("../Next-Button")
+theme = ExtResource("2_n37k4")
+theme_override_font_sizes/font_size = 27
+text = "Previous"
+
+[node name="Next-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+focus_neighbor_left = NodePath("../Previous-Button")
+theme = ExtResource("2_n37k4")
+theme_override_font_sizes/font_size = 27
+text = "Next"
+
+[node name="Counter" type="Label" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "2/10"
+
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/Back-Button" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer/Previous-Button" to="." method="_on_previous_button_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer/Next-Button" to="." method="_on_next_button_pressed"]

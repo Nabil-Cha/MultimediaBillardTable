@@ -1,0 +1,31 @@
+# Hardware Katalog
+- Kabel & Adapter;Ethernet Kabel Cat 6, 2 Stk, 3m & 5m
+- USB A input zu Mikro USB Adapter, 2 Stk
+- USB A Output zu Mikro USB Kabel, 3 Stk, 2× kurz, 1× 2m
+- USB A zu VGA
+- VGA Kabel, 3 Stk
+- Mikro USB mit Stecker
+- HDMI Kabel, 2 Stk, 2m & 3m
+- USB A Verlängerung, 2 Stk, 2m
+- Steckdose zu USB A
+- Mikro SD Karte, 2 Stk, 16GB
+- Werkzeuge;Gummihammer
+- Tacker
+- Tacker-Klammer, 1 Packung
+- Zollstock, 2m
+- Crimpzange
+- Motortreiber
+- Stromversorgung;Multistecker;3;3er ohne Schalter, 6er mit/ohne Schalter
+- Abstandschellen, 1 Packung
+- Schrauben, 1 Packung, 3×16mm
+- Tastatur
+- Maus
+- Kinect Kamera
+- Mini Display
+- Rechner
+- Beamer, 3 Stk
+- Lichter, 4 Stk, 1x 5800 Lumen, 1x 9000 Lumen, 2x 2550 Lumen
+- Ultraschall-Sensor, 5 Stk
+- LED-Strips, diverse Reste
+- Rasberry PI, 3 Stk
+- USB W-Lan Stick

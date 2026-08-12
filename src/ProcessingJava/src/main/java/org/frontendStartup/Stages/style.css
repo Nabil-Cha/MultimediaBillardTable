@@ -1,0 +1,19 @@
+.text-area {
+    -fx-background-color: transparent;
+    -fx-font-size: 15;
+}
+
+.text-area .scroll-pane {
+    -fx-background-color: white;
+    -fx-font-size: 15;
+}
+
+.text-area .scroll-pane .viewport {
+    -fx-background-color: white;
+    -fx-font-size: 15;
+}
+
+.text-area .scroll-pane .content {
+    -fx-background-color: white;
+    -fx-font-size: 15;
+}

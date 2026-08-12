@@ -1,0 +1,175 @@
+[gd_scene load_steps=10 format=3 uid="uid://mfrtbqlni7ib"]
+
+[ext_resource type="Script" uid="uid://c646dyywhdh72" path="res://tutorials/one-pocket-tutorial/one-pocket-tutorial-10.gd" id="1_6uab3"]
+[ext_resource type="Theme" uid="uid://mrtbl0hdlnrs" path="res://ui-skeleton/billard-theme.tres" id="2_16r5q"]
+[ext_resource type="Texture2D" uid="uid://bnjnyic3mfsuu" path="res://tutorials/assets/pool-table-image.png" id="3_nomee"]
+[ext_resource type="Texture2D" uid="uid://da6h1d5o2xgcw" path="res://tutorials/assets/0_white.png" id="4_n5lnc"]
+[ext_resource type="Texture2D" uid="uid://dd2qo8thwerd0" path="res://tutorials/assets/3_red.png" id="5_6kslp"]
+[ext_resource type="Texture2D" uid="uid://b6o3w0ut86ola" path="res://tutorials/assets/12_purple.png" id="6_eqwm6"]
+[ext_resource type="Texture2D" uid="uid://bi46ojlwiydur" path="res://tutorials/assets/8_black.png" id="7_nrfqo"]
+
+[sub_resource type="Animation" id="Animation_85aym"]
+resource_name = "8-ball-tutorial-7-animation"
+length = 2.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/0_white:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.4, 1.9, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(382, 256), Vector2(764, 257), Vector2(728, 267), Vector2(728, 267)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5ek1v"]
+_data = {
+&"8-ball-tutorial-7-animation": SubResource("Animation_85aym")
+}
+
+[node name="Template" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6uab3")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer"]
+layout_mode = 2
+theme = ExtResource("2_16r5q")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="header" type="CenterContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/VBoxContainer/header"]
+layout_mode = 2
+theme = ExtResource("2_16r5q")
+theme_type_variation = &"HeaderTitle"
+theme_override_font_sizes/font_size = 42
+text = "One-Pocket: fouls"
+
+[node name="main" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Panel/VBoxContainer/main"]
+layout_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer"]
+libraries = {
+"": SubResource("AnimationLibrary_5ek1v")
+}
+autoplay = "8-ball-tutorial-7-animation"
+
+[node name="table" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(512, 256)
+scale = Vector2(0.31837, 0.31837)
+texture = ExtResource("3_nomee")
+
+[node name="0_white" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(742.028, 256.942)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("4_n5lnc")
+
+[node name="3_red" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(642, 222)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("5_6kslp")
+
+[node name="12_purple" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(639, 294)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("6_eqwm6")
+
+[node name="8_black" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(521, 372)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("7_nrfqo")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("2_16r5q")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 27
+theme_override_font_sizes/italics_font_size = 27
+theme_override_font_sizes/bold_italics_font_size = 27
+theme_override_font_sizes/mono_font_size = 27
+text = "If the white ball touches no balls at all, this is considered a foul."
+
+[node name="footer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Back-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme = ExtResource("2_16r5q")
+theme_override_font_sizes/font_size = 27
+text = "Back"
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/footer/CenterContainer"]
+layout_mode = 2
+
+[node name="Previous-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_neighbor_right = NodePath("../Next-Button")
+theme = ExtResource("2_16r5q")
+theme_override_font_sizes/font_size = 27
+text = "Previous"
+
+[node name="Next-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+focus_neighbor_left = NodePath("../Previous-Button")
+theme = ExtResource("2_16r5q")
+theme_override_font_sizes/font_size = 27
+text = "Next"
+
+[node name="Counter" type="Label" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "10/11"
+
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/Back-Button" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer/Previous-Button" to="." method="_on_previous_button_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer/Next-Button" to="." method="_on_next_button_pressed"]

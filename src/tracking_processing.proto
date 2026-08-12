@@ -1,0 +1,96 @@
+/*
+This file defines the messages sent from the Tracking Program to the Processing Program.
+If you edit this file you will have to recompile it to any languages in use with
+- Java:
+  protoc --java_out=OUT_DIR tracking_processing.proto
+- Python:
+  protoc --python_out=OUT_DIR --pyi_out=OUT_DIR tracking_processing.proto
+
+Afterwards you need to copy the generated files to the program using it.
+The generated files for python are the py and pyi (in our case tracking_processing_pb2.py
+and tracking_processing_pb2.pyi), so that means the generated files
+shouldn't be edited. However the file protobuf_module.py in tracking_2022_python can be
+edited because we implemented it ourselves.
+
+If you want to  change something for the protobuf, change this proto file instead of the
+generated file because the generated file shouldn't be edited.
+
+This file might not follow all best practices listed at https://protobuf.dev/programming-guides/dos-donts
+because the message format is only used internally, so normally backward compatibility does
+not have to be considered here.
+
+WARNING: When renaming messages or fields keep in mind that the code using
+the generated Protobuf code might have to be adjusted.
+ */
+
+syntax = "proto3";
+package tracking_processing;
+option java_package = "de.hda.proto";
+option java_outer_classname = "TrackingProtocol";
+
+message Frame {
+  /*
+   * The balls detected in this frame. The order of the balls is arbitrary, they are
+   * not uniquely identified in any way.
+   */
+  repeated ProtoBall balls = 1;
+  // The pocket events which occurred in this frame
+  repeated PocketEvent pocketEvents = 2;
+}
+
+message ProtoBall {
+  // Relative x-coordinate in range 0.0 to 1.0
+  double x = 1;
+  // Relative y-coordinate in range 0.0 to 1.0
+  double y = 2;
+  BallColor ballColor = 3;
+}
+
+enum BallColor {
+  // If the ball color could not be determined
+  UNKNOWN = 0;
+
+  BLACK = 1;
+  WHITE = 2;
+
+  FULL_YELLOW = 3;
+  FULL_BLUE = 4;
+  FULL_RED = 5;
+  FULL_PURPLE = 6;
+  FULL_BROWN = 7;
+  FULL_GREEN = 8;
+  FULL_ORANGE = 9;
+  
+  STRIPED_YELLOW = 10;
+  STRIPED_BLUE = 11;
+  STRIPED_RED = 12;
+  STRIPED_PURPLE = 13;
+  STRIPED_BROWN = 14;
+  STRIPED_GREEN = 15;
+  STRIPED_ORANGE = 16;
+}
+
+message PocketEvent {
+  /*
+   * Pocket event shows which ball is pocketed
+   * and the specific pocket it went through.
+   */
+  Pocket pocket = 1;
+  BallColor ballColor= 2;
+}
+
+enum Pocket {
+/*
+ * Pocket of the billiard table, from the perspective of the lab PC looking at the table.
+ *
+ * Note that the constant values here (e.g. `= 0`) don't necessarily match the numbering
+ * of the pockets on the billiard table.
+ */
+  TOP_LEFT = 0;
+  TOP_MID = 1;
+  TOP_RIGHT = 2;
+  BOTTOM_LEFT = 3;
+  BOTTOM_MID = 4;
+  BOTTOM_RIGHT = 5;
+}
+

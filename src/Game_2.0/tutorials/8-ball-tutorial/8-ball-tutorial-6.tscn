@@ -1,0 +1,211 @@
+[gd_scene load_steps=14 format=3 uid="uid://bix86wt5ep6y1"]
+
+[ext_resource type="Script" uid="uid://bxklstwybvxkh" path="res://tutorials/8-ball-tutorial/8-ball-tutorial-6.gd" id="1_8xulc"]
+[ext_resource type="Theme" uid="uid://mrtbl0hdlnrs" path="res://ui-skeleton/billard-theme.tres" id="2_he344"]
+[ext_resource type="Texture2D" uid="uid://bnjnyic3mfsuu" path="res://tutorials/assets/pool-table-image.png" id="3_lkp6b"]
+[ext_resource type="Texture2D" uid="uid://da6h1d5o2xgcw" path="res://tutorials/assets/0_white.png" id="4_k6qc2"]
+[ext_resource type="Texture2D" uid="uid://dd5pro2sk6c5g" path="res://tutorials/assets/1_yellow.png" id="5_8b3iv"]
+[ext_resource type="Texture2D" uid="uid://drwy7s4bh2t40" path="res://tutorials/assets/2_blue.png" id="6_68e5f"]
+[ext_resource type="Texture2D" uid="uid://dd2qo8thwerd0" path="res://tutorials/assets/3_red.png" id="7_82qnm"]
+[ext_resource type="Texture2D" uid="uid://b6o3w0ut86ola" path="res://tutorials/assets/12_purple.png" id="8_wkhia"]
+[ext_resource type="Texture2D" uid="uid://c6bxph6e2d5hy" path="res://tutorials/assets/14_green_.png" id="9_doru8"]
+[ext_resource type="Texture2D" uid="uid://hs15gh2dv2mj" path="res://tutorials/assets/15_maroon.png" id="10_5htl8"]
+[ext_resource type="Texture2D" uid="uid://bi46ojlwiydur" path="res://tutorials/assets/8_black.png" id="11_w3nu8"]
+
+[sub_resource type="Animation" id="Animation_nfkgu"]
+resource_name = "8-ball-tutorial-6-animation"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimationPlayer/0_white:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6, 2.8, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(339, 373), Vector2(522, 202), Vector2(531, 166), Vector2(531, 166)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimationPlayer/2_blue:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.6, 3.3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(546, 192), Vector2(546, 192), Vector2(675, 200), Vector2(675, 200)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wsvbg"]
+_data = {
+&"8-ball-tutorial-6-animation": SubResource("Animation_nfkgu")
+}
+
+[node name="Template" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8xulc")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer"]
+layout_mode = 2
+theme = ExtResource("2_he344")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="header" type="CenterContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/VBoxContainer/header"]
+layout_mode = 2
+theme = ExtResource("2_he344")
+theme_type_variation = &"HeaderTitle"
+theme_override_font_sizes/font_size = 42
+text = "8-Ball: fouls"
+
+[node name="main" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Panel/VBoxContainer/main"]
+layout_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer"]
+libraries = {
+"": SubResource("AnimationLibrary_wsvbg")
+}
+autoplay = "8-ball-tutorial-6-animation"
+
+[node name="table" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(512, 256)
+scale = Vector2(0.31837, 0.31837)
+texture = ExtResource("3_lkp6b")
+
+[node name="0_white" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(339, 373)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("4_k6qc2")
+
+[node name="1_yellow" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(382, 174)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("5_8b3iv")
+
+[node name="2_blue" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(546, 192)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("6_68e5f")
+
+[node name="3_red" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(449, 372)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("7_82qnm")
+
+[node name="12_purple" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(709, 223)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("8_wkhia")
+
+[node name="14_green" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(541, 227)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("9_doru8")
+
+[node name="15_maroon" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(587, 333)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("10_5htl8")
+
+[node name="8_black" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(501, 321)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("11_w3nu8")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("2_he344")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 27
+theme_override_font_sizes/italics_font_size = 27
+theme_override_font_sizes/bold_italics_font_size = 27
+theme_override_font_sizes/mono_font_size = 27
+text = "It is a foul if the white ball touches a ball not of your group first. This includes the black ball if there are still balls of your group on the table. (Player with halves turn)"
+
+[node name="footer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Back-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme = ExtResource("2_he344")
+theme_override_font_sizes/font_size = 27
+text = "Back"
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/footer/CenterContainer"]
+layout_mode = 2
+
+[node name="Previous-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_neighbor_right = NodePath("../Next-Button")
+theme = ExtResource("2_he344")
+theme_override_font_sizes/font_size = 27
+text = "Previous"
+
+[node name="Next-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+focus_neighbor_left = NodePath("../Previous-Button")
+theme = ExtResource("2_he344")
+theme_override_font_sizes/font_size = 27
+text = "Next"
+
+[node name="Counter" type="Label" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "6/9"
+
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/Back-Button" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer/Previous-Button" to="." method="_on_previous_button_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer/Next-Button" to="." method="_on_next_button_pressed"]

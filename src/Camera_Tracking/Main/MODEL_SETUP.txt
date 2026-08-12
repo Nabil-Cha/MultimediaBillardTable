@@ -1,0 +1,16 @@
+MODEL SETUP
+===========
+
+Default model path in include/config.h:
+#define YOLO_MODEL_PATH "train-2.onnx"
+
+Windows YOLO runtime location:
+build-yolo/Release/train-2.onnx
+
+Linux YOLO runtime location:
+build-yolo/train-2.onnx
+
+ONNX export example:
+yolo export model="runs/detect/training/train-2/weights/best.pt" format=onnx opset=12 simplify=True nms=False imgsz=960
+
+The export image size must match YOLO_INPUT_SIZE in include/config.h.

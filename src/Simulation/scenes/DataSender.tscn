@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://13xe3ml3e4is"]
+
+[ext_resource type="Script" uid="uid://dhxgqvt8wd04b" path="res://scenes/DataSender.gd" id="1_obygm"]
+
+[node name="DataSeender" type="Node2D"]
+script = ExtResource("1_obygm")

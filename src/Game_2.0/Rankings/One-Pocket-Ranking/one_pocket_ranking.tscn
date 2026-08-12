@@ -1,0 +1,155 @@
+[gd_scene load_steps=3 format=3 uid="uid://cwjijlljkm2r"]
+
+[ext_resource type="Script" uid="uid://cqpgiidq3srbp" path="res://Rankings/One-Pocket-Ranking/one_pocket_ranking.gd" id="1_1udy7"]
+[ext_resource type="Theme" uid="uid://mrtbl0hdlnrs" path="res://ui-skeleton/billard-theme.tres" id="2_i12b1"]
+
+[node name="Template" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1udy7")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer"]
+layout_mode = 2
+theme = ExtResource("2_i12b1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="header" type="CenterContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/VBoxContainer/header"]
+layout_mode = 2
+theme = ExtResource("2_i12b1")
+theme_type_variation = &"HeaderTitle"
+theme_override_font_sizes/font_size = 42
+text = "One-Pocket Ranking"
+
+[node name="main" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RankingList" type="VBoxContainer" parent="MarginContainer/Panel/VBoxContainer/main"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Entry0" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/main/RankingList"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry0"]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="Spacer" type="Control" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry0"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry0"]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Entry1" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/main/RankingList"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry1"]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="Spacer" type="Control" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry1"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry1"]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Entry2" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/main/RankingList"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry2"]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="Spacer" type="Control" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry2"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry2"]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Entry3" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/main/RankingList"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry3"]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="Spacer" type="Control" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry3"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry3"]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="Entry4" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/main/RankingList"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NameLabel" type="Label" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry4"]
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="Spacer" type="Control" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry4"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/Panel/VBoxContainer/main/RankingList/Entry4"]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="footer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Back-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme = ExtResource("2_i12b1")
+theme_override_font_sizes/font_size = 27
+text = "Back"
+
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/Back-Button" to="." method="_on_back_button_pressed"]

@@ -1,0 +1,8 @@
+Follow steps as in doc
+When only one, usually the middle projector, works and shows vertically 413 to indicate the projectors identifier, switch
+the resolution to the recommended one of 1600x3600 to fix the problem and correctly set up the 3x1 topology
+
+Also set the orientation to Landscape (flipped) to work with the Godot application
+
+On windows Anzeige change resolution to 2400x1280, set scale/zoom of the window to 150% (NOT 175%)
+-> nvidia surround might change its internal resolution to 1920x1080p.. 

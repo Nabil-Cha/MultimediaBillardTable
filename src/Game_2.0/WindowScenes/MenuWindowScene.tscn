@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8hagw75fl833"]
+
+[ext_resource type="PackedScene" uid="uid://s1hyac3a2bq0" path="res://ui-skeleton/entry.tscn" id="1_jgpac"]
+
+[node name="MenuWindowScene" type="Window"]
+position = Vector2i(0, 36)
+
+[node name="entry" parent="." instance=ExtResource("1_jgpac")]

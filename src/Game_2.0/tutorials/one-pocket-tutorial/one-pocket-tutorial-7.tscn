@@ -1,0 +1,125 @@
+[gd_scene load_steps=4 format=3 uid="uid://cdhq6f6oywmff"]
+
+[ext_resource type="Script" uid="uid://bfexjtcnvefpg" path="res://tutorials/one-pocket-tutorial/one-pocket-tutorial-7.gd" id="1_1pvv1"]
+[ext_resource type="Theme" uid="uid://mrtbl0hdlnrs" path="res://ui-skeleton/billard-theme.tres" id="2_t2s35"]
+[ext_resource type="Texture2D" uid="uid://cosh1bx186xjd" path="res://tutorials/assets/pool-table-image-one-pocket-line.png" id="3_5q5ie"]
+
+[node name="Template" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1pvv1")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer"]
+layout_mode = 2
+theme = ExtResource("2_t2s35")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="header" type="CenterContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/VBoxContainer/header"]
+layout_mode = 2
+theme = ExtResource("2_t2s35")
+theme_type_variation = &"HeaderTitle"
+theme_override_font_sizes/font_size = 42
+text = "One-Pocket: fouls"
+
+[node name="main" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Panel/VBoxContainer/main"]
+layout_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer"]
+
+[node name="table" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(512, 256)
+scale = Vector2(0.31837, 0.31837)
+texture = ExtResource("3_5q5ie")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 90)
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("2_t2s35")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 27
+theme_override_font_sizes/italics_font_size = 27
+theme_override_font_sizes/bold_italics_font_size = 27
+theme_override_font_sizes/mono_font_size = 27
+text = "If there are no pocketed balls yet, a ball is returned to the table once it is pocketed. Return the balls on the line."
+
+[node name="footer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Back-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme = ExtResource("2_t2s35")
+theme_override_font_sizes/font_size = 27
+text = "Back"
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/footer/CenterContainer"]
+layout_mode = 2
+
+[node name="Previous-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_neighbor_right = NodePath("../Next-Button")
+theme = ExtResource("2_t2s35")
+theme_override_font_sizes/font_size = 27
+text = "Previous"
+
+[node name="Next-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+focus_neighbor_left = NodePath("../Previous-Button")
+theme = ExtResource("2_t2s35")
+theme_override_font_sizes/font_size = 27
+text = "Next"
+
+[node name="Counter" type="Label" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "7/11"
+
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/Back-Button" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer/Previous-Button" to="." method="_on_previous_button_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/CenterContainer/HBoxContainer/Next-Button" to="." method="_on_next_button_pressed"]

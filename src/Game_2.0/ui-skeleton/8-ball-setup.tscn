@@ -1,0 +1,195 @@
+[gd_scene load_steps=19 format=3 uid="uid://c8isswh86ffx8"]
+
+[ext_resource type="Theme" uid="uid://mrtbl0hdlnrs" path="res://ui-skeleton/billard-theme.tres" id="2_von3y"]
+[ext_resource type="Texture2D" uid="uid://bnjnyic3mfsuu" path="res://tutorials/assets/pool-table-image.png" id="3_vi6ja"]
+[ext_resource type="Texture2D" uid="uid://da6h1d5o2xgcw" path="res://tutorials/assets/0_white.png" id="4_gl4g5"]
+[ext_resource type="Texture2D" uid="uid://dd5pro2sk6c5g" path="res://tutorials/assets/1_yellow.png" id="5_1ytp2"]
+[ext_resource type="Texture2D" uid="uid://drwy7s4bh2t40" path="res://tutorials/assets/2_blue.png" id="6_au8ix"]
+[ext_resource type="Texture2D" uid="uid://dd2qo8thwerd0" path="res://tutorials/assets/3_red.png" id="7_crw8w"]
+[ext_resource type="Texture2D" uid="uid://bfieqprfr0cn5" path="res://tutorials/assets/4_purple.png" id="8_uylah"]
+[ext_resource type="Texture2D" uid="uid://bc36l14xnegpj" path="res://tutorials/assets/5_orange.png" id="9_if7y4"]
+[ext_resource type="Texture2D" uid="uid://c84v0byica71c" path="res://tutorials/assets/6_green.png" id="10_au1co"]
+[ext_resource type="Texture2D" uid="uid://cv6iebsn0peti" path="res://tutorials/assets/7_maroon.png" id="11_pt8ca"]
+[ext_resource type="Texture2D" uid="uid://bi46ojlwiydur" path="res://tutorials/assets/8_black.png" id="12_y74wj"]
+[ext_resource type="Texture2D" uid="uid://bgb0hoyxen3jb" path="res://tutorials/assets/9_yellow.png" id="13_qum5l"]
+[ext_resource type="Texture2D" uid="uid://dcv8gtocciw86" path="res://tutorials/assets/10_blue.png" id="14_6uvxh"]
+[ext_resource type="Texture2D" uid="uid://cmyyx4dl6l3go" path="res://tutorials/assets/11_red.png" id="15_k0a5u"]
+[ext_resource type="Texture2D" uid="uid://b6o3w0ut86ola" path="res://tutorials/assets/12_purple.png" id="16_mdfj6"]
+[ext_resource type="Texture2D" uid="uid://dfh7rb5suiwpp" path="res://tutorials/assets/13_orange.png" id="17_yhl70"]
+[ext_resource type="Texture2D" uid="uid://c6bxph6e2d5hy" path="res://tutorials/assets/14_green_.png" id="18_duyvx"]
+[ext_resource type="Texture2D" uid="uid://hs15gh2dv2mj" path="res://tutorials/assets/15_maroon.png" id="19_po6j7"]
+
+[node name="8-ball-tutorial-1" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1376.0
+offset_bottom = -680.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer"]
+layout_mode = 2
+theme = ExtResource("2_von3y")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="header" type="CenterContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/VBoxContainer/header"]
+layout_mode = 2
+theme = ExtResource("2_von3y")
+theme_type_variation = &"HeaderTitle"
+theme_override_font_sizes/font_size = 42
+text = "prepare the table"
+
+[node name="main" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Panel/VBoxContainer/main"]
+layout_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer"]
+
+[node name="table" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(512, 256)
+scale = Vector2(0.31837, 0.31837)
+texture = ExtResource("3_vi6ja")
+
+[node name="0_white" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(382, 256)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("4_gl4g5")
+
+[node name="1_yellow" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(697, 230)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("5_1ytp2")
+
+[node name="2_blue" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(745, 284)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("6_au8ix")
+
+[node name="3_red" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(721, 243)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("7_crw8w")
+
+[node name="4_purple" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(745, 230)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("8_uylah")
+
+[node name="5_orange" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(745, 203)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("9_if7y4")
+
+[node name="6_green" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(721, 297)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("10_au1co")
+
+[node name="7_maroon" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(673, 270)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("11_pt8ca")
+
+[node name="8_black" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(697, 256)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("12_y74wj")
+
+[node name="9_yellow" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(650, 256)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("13_qum5l")
+
+[node name="10_blue" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(721, 270)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("14_6uvxh")
+
+[node name="11_red" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(745, 311)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("15_k0a5u")
+
+[node name="12_purple" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(673, 243)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("16_mdfj6")
+
+[node name="13_orange" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(745, 256)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("17_yhl70")
+
+[node name="14_green" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(721, 216)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("18_duyvx")
+
+[node name="15_maroon" type="Sprite2D" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/AnimationPlayer"]
+position = Vector2(697, 283)
+scale = Vector2(0.0345396, 0.0345396)
+texture = ExtResource("19_po6j7")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Panel/VBoxContainer/main/PanelContainer/MarginContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_vertical = 8
+theme = ExtResource("2_von3y")
+theme_override_font_sizes/bold_italics_font_size = 27
+theme_override_font_sizes/italics_font_size = 27
+theme_override_font_sizes/mono_font_size = 27
+theme_override_font_sizes/normal_font_size = 18
+theme_override_font_sizes/bold_font_size = 27
+text = "SETUP THE GAME AS DISPLAYED. THE GAME WILL START AUTOMATICALLY."
+
+[node name="footer" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Back-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme = ExtResource("2_von3y")
+text = "Back"
+
+[node name="Start-Anyway-Button" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+theme = ExtResource("2_von3y")
+text = "Start Anyway"
+
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer/Back-Button" to="." method="_on_back_button_pressed"]

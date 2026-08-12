@@ -1,0 +1,84 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbej456evj1wm"]
+
+[ext_resource type="Script" uid="uid://briii6qh307u8" path="res://ui-skeleton/game-selection-placholder.gd" id="1_pbp3s"]
+[ext_resource type="Theme" uid="uid://mrtbl0hdlnrs" path="res://ui-skeleton/billard-theme.tres" id="2_bccx3"]
+
+[node name="Template3" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pbp3s")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer"]
+layout_mode = 2
+theme = ExtResource("2_bccx3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="header" type="CenterContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/Panel/VBoxContainer/header"]
+layout_mode = 2
+theme_type_variation = &"HeaderTitle"
+theme_override_font_sizes/font_size = 42
+text = "Gamemode Selection"
+
+[node name="main" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/Panel/VBoxContainer/main"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_type_variation = &"TablePanel"
+
+[node name="footer2" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/Panel/VBoxContainer/footer2"]
+layout_mode = 2
+
+[node name="back" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("2_bccx3")
+theme_type_variation = &"buttonmain"
+text = "Back"
+
+[node name="space-between" type="MarginContainer" parent="MarginContainer/Panel/VBoxContainer/footer2/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="next" type="Button" parent="MarginContainer/Panel/VBoxContainer/footer2/HBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_bccx3")
+theme_type_variation = &"buttonmain"
+text = "NEXT"
+
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer2/HBoxContainer/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="MarginContainer/Panel/VBoxContainer/footer2/HBoxContainer/next" to="." method="_on_next_pressed"]

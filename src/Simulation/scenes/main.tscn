@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://u2scvlyupk0a"]
+
+[ext_resource type="Script" uid="uid://cbjl20lwnxql4" path="res://scenes/main.gd" id="1_0e5bp"]
+[ext_resource type="PackedScene" uid="uid://bu8l68d7tm2ta" path="res://scenes/table.tscn" id="1_kyu7g"]
+[ext_resource type="PackedScene" uid="uid://bj0rh87bwagtv" path="res://scenes/pool_ball.tscn" id="2_fqn7w"]
+[ext_resource type="PackedScene" uid="uid://be4mtd0m14noy" path="res://scenes/ball_status.tscn" id="3_tefeu"]
+[ext_resource type="PackedScene" uid="uid://djorop55t35aa" path="res://scenes/cue.tscn" id="4_deyx0"]
+[ext_resource type="Script" uid="uid://yuyo8yhcuxq4" path="res://scenes/PowerBar.gd" id="5_2rjyh"]
+[ext_resource type="PackedScene" uid="uid://13xe3ml3e4is" path="res://scenes/DataSender.tscn" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://b26n3mhani4xm" path="res://addons/mqtt/mqtt.gd" id="8_tipki"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p7mb7"]
+bg_color = Color(0.180392, 0.180392, 0.180392, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b0ub1"]
+bg_color = Color(1, 1, 1, 0.458824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_85ov3"]
+bg_color = Color(0.909804, 0, 0.254902, 1)
+
+[node name="Main" type="Node" unique_id=1593490474]
+script = ExtResource("1_0e5bp")
+ball_scene = ExtResource("2_fqn7w")
+ball_status = ExtResource("3_tefeu")
+
+[node name="Table" parent="." unique_id=843134218 instance=ExtResource("1_kyu7g")]
+
+[node name="UIPanel" type="Panel" parent="." unique_id=1412006867]
+offset_top = 678.0
+offset_right = 1200.0
+offset_bottom = 878.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_p7mb7")
+
+[node name="BallList" type="HBoxContainer" parent="UIPanel" unique_id=643322555]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_constants/separation = 20
+
+[node name="RestartLabel" type="Label" parent="UIPanel" unique_id=1496583185]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -40.0
+offset_right = -14.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.7051, 0.646877, 0.490747, 1)
+theme_override_font_sizes/font_size = 20
+text = "Press 'R' to Restart"
+
+[node name="CreativeLabel" type="Label" parent="UIPanel" unique_id=1138780042]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -478.0
+offset_top = -40.0
+offset_right = -223.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.705882, 0.647059, 0.490196, 1)
+theme_override_font_sizes/font_size = 20
+text = "Press 'C' to toggle Creative"
+
+[node name="SpotBackLabel" type="Label" parent="UIPanel"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -478.0
+offset_top = -70.0
+offset_right = -14.0
+offset_bottom = -44.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.705882, 0.647059, 0.490196, 1)
+theme_override_font_sizes/font_size = 20
+text = "Press 'B' to spot back last pocketed ball"
+horizontal_alignment = 2
+
+[node name="GamemodeRLabel" type="RichTextLabel" parent="UIPanel" unique_id=523292935]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 168.0
+offset_right = 492.0
+offset_bottom = 198.0
+bbcode_enabled = true
+text = "[b]Press [color=yellow]1–3[/color] to select Gamemode:  [/b][color=green][1][/color] 8-Ball  [color=blue][2][/color] 9-Ball  [color=orange][3][/color] 3-Ball"
+
+[node name="Cue" parent="." unique_id=1588213939 instance=ExtResource("4_deyx0")]
+
+[node name="PowerBar" type="ProgressBar" parent="." unique_id=1132423905]
+z_index = 1
+offset_left = 191.0
+offset_top = 147.0
+offset_right = 291.0
+offset_bottom = 177.0
+theme_override_styles/background = SubResource("StyleBoxFlat_b0ub1")
+theme_override_styles/fill = SubResource("StyleBoxFlat_85ov3")
+show_percentage = false
+script = ExtResource("5_2rjyh")
+
+[node name="DataSender" parent="." unique_id=1848569118 instance=ExtResource("7_o6xl0")]
+
+[node name="MQTT" type="Node2D" parent="DataSender" unique_id=521239902]
+script = ExtResource("8_tipki")
+
+[connection signal="point_event" from="." to="DataSender" method="_on_main_point_event"]
+[connection signal="shoot" from="Cue" to="." method="_on_cue_shoot"]

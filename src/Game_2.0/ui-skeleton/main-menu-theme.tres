@@ -1,0 +1,58 @@
+[gd_resource type="Theme" format=3 uid="uid://7vuhu0oqk8gi"]
+
+[ext_resource type="FontFile" uid="uid://q15lph77qm8b" path="res://ui-skeleton/Bungee-Regular.ttf" id="1_uk07w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4hvfa"]
+content_margin_left = 26.0
+content_margin_right = 26.0
+bg_color = Color(0, 0.407843, 0.133333, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lufvx"]
+content_margin_left = 26.0
+content_margin_right = 26.0
+bg_color = Color(0, 0.407843, 0.133333, 1)
+border_color = Color(0.87451, 0.87451, 0.87451, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xxt5j"]
+content_margin_left = 26.0
+content_margin_right = 26.0
+bg_color = Color(0.054902, 0.223529, 0.109804, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tgbtg"]
+bg_color = Color(0.6, 0.6, 0.6, 0.309804)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fyf0t"]
+bg_color = Color(0, 0.407843, 0.129412, 1)
+
+[resource]
+Button/constants/h_separation = 4
+Button/font_sizes/font_size = 60
+Button/fonts/font = ExtResource("1_uk07w")
+Button/styles/hover = SubResource("StyleBoxFlat_4hvfa")
+Button/styles/normal = SubResource("StyleBoxFlat_lufvx")
+Button/styles/pressed = SubResource("StyleBoxFlat_xxt5j")
+ButtonScrollItem/base_type = &"Button"
+ButtonScrollItem/font_sizes/font_size = 34
+ButtonScrollItem/styles/normal = SubResource("StyleBoxFlat_tgbtg")
+ButtonSmal/base_type = &"Button"
+ButtonSmal/font_sizes/font_size = 32
+HeaderTitle/base_type = &"Label"
+HeaderTitle/font_sizes/font_size = 48
+Label/font_sizes/font_size = 32
+Label/fonts/font = ExtResource("1_uk07w")
+Panel/styles/panel = SubResource("StyleBoxFlat_fyf0t")
+RichTextLabel/fonts/normal_font = ExtResource("1_uk07w")
+buttonmain/base_type = &"Button"
+buttonmain/font_sizes/font_size = 47

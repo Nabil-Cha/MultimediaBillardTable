@@ -1,0 +1,104 @@
+BUILD COMMANDS
+
+Windows Hough
+
+Edit include/config.h:
+
+#define DETECTION_MODE 0
+
+Run in PowerShell from project root:
+
+Remove-Item -Recurse -Force build-hough -ErrorAction SilentlyContinue
+cmake -S . -B build-hough -G "Visual Studio 18 2026" -A x64 -DOpenCV_DIR="C:\Program Files\opencv\build"
+cmake --build build-hough --config Release
+$env:Path = "C:\Program Files\opencv\build\x64\vc16\bin;" + $env:Path
+.\build-hough\Release\opencv_app.exe
+
+Windows YOLO
+
+Edit include/config.h:
+
+#define DETECTION_MODE 1
+#define YOLO_ASYNC_DETECTION 0
+
+Run in PowerShell from project root:
+
+Remove-Item -Recurse -Force build-yolo -ErrorAction SilentlyContinue
+cmake -S . -B build-yolo -G "Visual Studio 18 2026" -A x64 -DOpenCV_DIR="C:\Program Files\opencv\build" -DONNXRUNTIME_DIR="C:\Program Files\ONNX\onnxruntime-win-x64-gpu-1.26.0"
+cmake --build build-yolo --config Release
+Copy-Item train-2.onnx build-yolo\Release\train-2.onnx -Force
+Remove-Item build-yolo\Release\onnxruntime*.dll -Force -ErrorAction SilentlyContinue
+Remove-Item build-yolo\Release\onnxruntime_providers*.dll -Force -ErrorAction SilentlyContinue
+Copy-Item "C:\Program Files\ONNX\onnxruntime-win-x64-gpu-1.26.0\lib\*.dll" build-yolo\Release\ -Force
+$env:Path = "C:\Program Files\ONNX\onnxruntime-win-x64-gpu-1.26.0\lib;C:\Program Files\NVIDIA\CUDNN\v9.23\bin\12.9\x64;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.8\bin;C:\Program Files\opencv\build\x64\vc16\bin;" + $env:Path
+.\build-yolo\Release\opencv_app.exe
+
+Linux Hough
+
+Edit include/config.h:
+
+#define DETECTION_MODE 0
+
+Run in terminal from project root:
+
+rm -rf build-hough
+cmake -S . -B build-hough -DCMAKE_BUILD_TYPE=Release -DOpenCV_DIR=/path/to/opencv
+cmake --build build-hough -j
+./build-hough/opencv_app
+
+Linux YOLO
+
+Edit include/config.h:
+
+#define DETECTION_MODE 1
+#define YOLO_ASYNC_DETECTION 0
+
+Run in terminal from project root:
+
+rm -rf build-yolo
+cmake -S . -B build-yolo -DCMAKE_BUILD_TYPE=Release -DOpenCV_DIR=/path/to/opencv -DONNXRUNTIME_DIR=/path/to/onnxruntime
+cmake --build build-yolo -j
+cp train-2.onnx build-yolo/train-2.onnx
+export LD_LIBRARY_PATH=/path/to/onnxruntime/lib:/usr/local/cuda/lib64:$LD_LIBRARY_PATH
+./build-yolo/opencv_app
+
+Fix requested API version 26 / current ORT 1.17
+
+Run in PowerShell from project root:
+
+Remove-Item build-yolo\Release\onnxruntime*.dll -Force -ErrorAction SilentlyContinue
+Remove-Item build-yolo\Release\onnxruntime_providers*.dll -Force -ErrorAction SilentlyContinue
+Copy-Item "C:\Program Files\ONNX\onnxruntime-win-x64-gpu-1.26.0\lib\*.dll" build-yolo\Release\ -Force
+$env:Path = "C:\Program Files\ONNX\onnxruntime-win-x64-gpu-1.26.0\lib;C:\Program Files\NVIDIA\CUDNN\v9.23\bin\12.9\x64;C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.8\bin;C:\Program Files\opencv\build\x64\vc16\bin;" + $env:Path
+.\build-yolo\Release\opencv_app.exe
+
+Find old ONNX DLLs:
+
+Get-ChildItem . -Recurse -Filter onnxruntime.dll | Select-Object FullName,Length,LastWriteTime
+$env:Path -split ';' | Select-String -Pattern 'onnx|runtime'
+
+Fix missing cublasLt64_12.dll
+
+Run in PowerShell:
+
+$env:Path = "C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v12.8\bin;" + $env:Path
+.\build-yolo\Release\opencv_app.exe
+
+Fix missing cudnn64_9.dll
+
+Run in PowerShell:
+
+$env:Path = "C:\Program Files\NVIDIA\CUDNN\v9.23\bin\12.9\x64;" + $env:Path
+.\build-yolo\Release\opencv_app.exe
+
+Fix train-2.onnx not found
+
+Windows PowerShell:
+
+Copy-Item train-2.onnx build-yolo\Release\train-2.onnx -Force
+.\build-yolo\Release\opencv_app.exe
+
+Linux terminal:
+
+cp train-2.onnx build-yolo/train-2.onnx
+./build-yolo/opencv_app

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://be4mtd0m14noy"]
+
+[node name="BallStatus_1" type="VBoxContainer"]
+
+[node name="BallIcon" type="TextureRect" parent="."]
+layout_mode = 2
+
+[node name="Position" type="Label" parent="."]
+layout_mode = 2

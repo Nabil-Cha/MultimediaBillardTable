@@ -1,0 +1,19 @@
+[Unit]
+Description=this will allow the pi to run the sensor code and publish pocket events at startup
+# Start after Pi is connected successfully to network, see https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/home/pi/pubtopic.sh
+Restart=always
+# Use 'pi' user because paho MQTT library is only installed for that user
+User=pi
+# Use 'gpio' group so that Python script can access GPIO
+Group=gpio
+Type=simple
+# Choose higher restart delay than default 100ms
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

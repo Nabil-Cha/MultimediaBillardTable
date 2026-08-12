@@ -1,0 +1,146 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% !TeX spellcheck = en_GB
+% !TeX root
+\documentclass[a4paper,12pt]{scrartcl}
+\usepackage[top=2cm, bottom=2cm, outer=0cm, inner=0cm]{geometry}
+\usepackage[english]{babel}
+\usepackage{multicol}
+\usepackage{hyperref, xcolor}
+\usepackage{eso-pic, graphicx, wrapfig}
+\usepackage{tikz, pgfplots}
+\usetikzlibrary{tikzmark}
+\usepackage{catchfile}
+\usepackage{filecontents}
+
+\geometry{
+	a4paper,
+	total={170mm, 260mm},
+	left=20mm,
+	right=20mm,
+	top=20mm,
+	bottom=20mm,
+}
+
+\hypersetup{
+	colorlinks = false,
+%	pdfborderstyle={/S/U/W 1},
+	hidelinks=true,
+	linkbordercolor={gray!70!black},
+	linkcolor={black},
+	citecolor={blue!50!black},
+	urlcolor={blue!80!black}
+}
+
+\title{PCB Documentation}
+\subtitle{Kicad and Etching}
+\author{}
+
+\begin{document}\pagenumbering{arabic}
+	\maketitle
+	\tableofcontents
+	\newpage
+    \section{Kicad Project}
+
+    \section{PCB Etching}
+    \subsection{Materials}
+    The Materials used for etching the PCB were:
+    \begin{itemize}
+        \item Ferric Chloride
+        \item Baking Soda
+        \item FR4 Copper Clad Board (Doublesided)
+        \item Gas Mask (GP-5 with Dräger A2B2E2K2HgP3 R D Typ 1140 Filter)
+        \item Photo Resistant Foil
+        \item UV Light (Fish Tank Cleaning Light)
+        \item Laser Printer (Brother HL-2030)
+        \item Transparent Writing Foil
+        \item Commercial Cleaning Gloves
+        \item Safety Glasses (UV)
+        \item Plastic Container (Acid and Base Resistant)
+        \item Water
+        \item LED Lights (Red)
+        \item Picture Frame
+        \item Isopropyl
+    \end{itemize}
+
+    \subsection{Preparation}
+    \subsubsection{Safety Precautions}
+    The Ferric Chloride is a strong acid and should be handled with care.\\
+    The Gas Mask should be worn when entering the Darkroom while exposing the Photo
+    Resistant Foil. This is because the UV Light will produce Ozone which is harmful
+    to the lungs.\\
+    In Case the Ferric Cloride is heated for faster etching, the Gas Mask should be
+    worn as well. This is because the Ferric Chloride will produce fumes which are
+    harmful to the lungs.\\
+    An Eye Rinse should be available in case the Ferric Chloride comes into contact with
+    the eyes.\\
+    Only use the Plastic Container for etching the PCB.\\
+    The Baking Soda can be used to neutralize the Ferric Chloride in case it spills.\\
+
+    \subsubsection{Exposure Preparations}
+    The Procedure should be done in a dark room with a source of pure red light. This
+    is because the Photo Resistant Foil is sensitive to UV Light.\\
+    A normal light source should be available in the room for later use.\\
+
+    \subsection{Procedure}
+    \begin{enumerate}
+        \item \underline{Printing the PCB Layout}\\
+        The PCB's Front and Back Layouts were printed as negatives onto Transparent
+        Writing Foil using a Laser Printer.
+
+        \item \underline{Cutting Transparent Writing Foil}\\
+        The Transparent Writing Foil was cut to size so that it would fit the Picture
+        Frame.
+
+        \item \underline{Prepare Photo Resistant Foil}\\
+        \textcolor{red}{From here on every step should be done in a dark room with the red light.}\\
+        The Photo Resistant Foil was cut to size so that it would fit the PCB.
+
+        \item \underline{Apply Photo Resistant Foil}\\
+        The Photo Resistant Foil has a layer of plastic on top which needs to be removed.
+        The easiest way to do this is by using 2 pieces of tape. One piece is attached
+        to each side of the Photo Resistant Foil. The tape is then pulled apart and the
+        plastic layer will stick to one of the tapes. The Photo Resistant Foil is then
+        placed onto the PCB. Another PCB can be used and slid over the Photo Resistant
+        to remove any air bubbles.
+
+        \item \underline{Exposure}\\
+        \textcolor{red}{The UV Glasses have to be worn during this step.}\\
+        The Side of the PCB-Layout (on the transparent foil) that is to be etched is placed onto the Glass
+        of the Picture Frame. Then the PCB with the Photo Resistant Foil is placed on top
+        of the Layout. The Picture Frame is then closed and the UV Light is turned on.\\
+        \textcolor{red}{The UV Light will produce Ozone which is harmful to the lungs. The Gas Mask should
+        be worn while the UV Light is on and until the room is vented.}\\
+
+        \item \underline{Developing}\\
+
+
+        \item \underline{Etching}\\
+        \textcolor{green}{From here on the Red Light can be turned off.}\\
+
+
+        \item \underline{Drilling}\\
+        \textcolor{green}{From here on the Gas Mask can be removed.}\\
+
+
+        \item \underline{Prepare Solder Mask}\\
+        \textcolor{red}{The Light in the room should be turned off. Red light can be
+        turned on.}\\
+        The Solder Mask epoxy should be mixed according to the instructions on the
+        package. The Solder Mask is then applied to the PCB using a brush.
+
+        \item \underline{Exposue Solder Mask}\\
+        \textcolor{red}{The UV Glasses have to be worn during this step.}\\
+        The PCB is placed under the UV Light for a few minutes.\\
+        When the Solder Mask is hard, the PCB can be cleaned with a cloth and Isopropyl.
+
+        \item \underline{Silkscreen}\\
+        \textcolor{green}{The Red Light can be turned off.}\\
+
+
+    \end{enumerate}
+
+    \subsection{Assembly}
+    \subsubsection{Soldering}
+
+\end{document}
