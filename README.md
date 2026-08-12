@@ -41,8 +41,7 @@ All detailed documentation is organized under the `/docs` folder:
 
 ##  How to Get Started
 
-1. Review the **[Lab Setup](docs/Lab%20setup.md)** documentation.  
-2. Follow the instructions in **[Starting the Project](docs/Starting the project.md)** to initialize the project environment.  
-3. Start the **[Game Software](src/Game_2.0)**.  
-4. Launch the **[Tracking Software](src/Camera_Tracking)**.  
+1. Follow the instructions in **[Starting the Project](docs/Starting the project.md)** to initialize the project environment.  
+2. Start the **[Game Software](src/Game_2.0)**.  
+3. Launch the **[Tracking Software](src/Camera_Tracking)**.  
 
